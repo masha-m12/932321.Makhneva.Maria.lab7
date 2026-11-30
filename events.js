@@ -1,7 +1,7 @@
-const database = require('./database');
+const database = require("./database");
 
 function isValidISODate(dateString) {
-  if (typeof dateString !== 'string') {
+  if (typeof dateString !== "string") {
     return false;
   }
   const regex = /^\d{4}-\d{2}-\d{2}/; 
@@ -45,7 +45,9 @@ function updateEvent(id, eventData, callback) {
   const sql = `UPDATE events SET event_name = ?, date = ?, location = ? WHERE id = ?`;
   
   database.run(sql, [event_name, date, location || null, id], function(err) {
-    if (err) return callback(err);
+    if (err) {
+        return callback(err);
+    }
     if (this.changes === 0) {
         return callback(null, null);
     } 
